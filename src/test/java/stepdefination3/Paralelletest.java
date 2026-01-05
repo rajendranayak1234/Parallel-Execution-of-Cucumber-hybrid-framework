@@ -8,6 +8,7 @@ import factory3.DriverFactory3;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.*;
 import page3.LoginPage3;
+import page3.LoginPage4;
 import page3.RegisterPage;
 import utils3.ConfigReader3;
 
@@ -18,6 +19,8 @@ public class Paralelletest {
 	WebDriver driver;
 	LoginPage3 loginpage;
 	private RegisterPage registerPage;
+	LoginPage4 login;
+	
 	
     // ---------------- LOGIN STEPS ----------------
 
@@ -32,7 +35,6 @@ public class Paralelletest {
             );
 
         }
-        
       
         driver.get(ConfigReader3.getProp().getProperty("login.url"));
 
@@ -113,6 +115,33 @@ public class Paralelletest {
 		  Thread.sleep(2000);
 	}
 
+	// @login1
 
+	
+	@Given("User enter valid EMailAddress {string}")
+	public void user_enter_valid_emailaddress(String EMailAddress) throws InterruptedException {
+		driver = DriverFactory3.getDriver();
+          System.out.println(" launch in edge broser");
+        if (driver == null) {
+            throw new RuntimeException(
+                "Driver not initialized. Check @login1 tag or Hook execution.");
+            }
+      
+        driver.get(ConfigReader3.getProp().getProperty("login1.url"));
+
+        login = new LoginPage4(driver);
+        login.enterinputemailField(EMailAddress);
+        Thread.sleep(2000);
+	
+}
+	@And("User entered valid Password {string}")
+	public void user_entered_valid_password(String Password) {
+		login.enterinputpasswordField(Password); 
+	}
+
+	@Then("User click on login Button")
+	public void user_click_on_login_button() {
+		login.clickOninputlogbutton();  
+	}
 	
 }
