@@ -13,6 +13,8 @@ import utils3.ConfigReader3;
 
 public class Paralelletest {
 	
+	//Update comment
+	
 	WebDriver driver;
 	LoginPage3 loginpage;
 	private RegisterPage registerPage;
