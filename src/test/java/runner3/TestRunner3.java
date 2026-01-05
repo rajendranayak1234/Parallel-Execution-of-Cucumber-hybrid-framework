@@ -12,6 +12,7 @@ import io.cucumber.junit.CucumberOptions;
     	publish=true,
     	dryRun=false,
     	monochrome = true,
+    	tags="@login or @register",
     plugin = {"pretty", "html:target/report.html"}
     
     
