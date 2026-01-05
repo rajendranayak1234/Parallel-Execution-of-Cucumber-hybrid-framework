@@ -19,3 +19,9 @@ When User enters the details into below fields
 And User selects Privacy Policy
 And User clicks on Continue button
 Then User account should get created successfully
+
+@login1
+Scenario: To test login functionality with valid Username and password 
+Given  User enter valid EMailAddress "rajendranayakbv@gmail.com"
+And User entered valid Password "Rajendra@123"
+Then User click on login Button

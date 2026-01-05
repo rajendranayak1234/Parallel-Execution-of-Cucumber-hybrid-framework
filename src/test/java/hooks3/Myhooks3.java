@@ -31,9 +31,14 @@ public class Myhooks3 {
 	        else if (scenario.getSourceTagNames().contains("@register")) {
 	            DriverFactory3.initDriver(prop.getProperty("register.browser"));
 	        }
+	        
+	        else if (scenario.getSourceTagNames().contains("@login1")) {
+	            DriverFactory3.initDriver(prop.getProperty("login1.browser"));
+	        }
+	       
 	        else {
 	            // fallback safety
-	            DriverFactory3.initDriver(prop.getProperty("login.browser"));
+	            DriverFactory3.initDriver(prop.getProperty("login1.browser"));
 	        }        
 	    }
 

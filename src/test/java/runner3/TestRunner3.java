@@ -12,7 +12,7 @@ import io.cucumber.junit.CucumberOptions;
     	publish=true,
     	dryRun=false,
     	monochrome = true,
-    	tags="@login or @register",
+    	//tags="@login1",
     plugin = {"pretty", "html:target/report.html"}
     
     
